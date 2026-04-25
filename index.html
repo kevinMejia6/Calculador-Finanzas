@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Finanzas Quincenales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080d14;
+  --surface: #0d1520;
+  --border: #1a2840;
+  --accent: #4a90d4;
+  --accent-dim: #2a5a8a;
+  --accent-bright: #6aaee8;
+  --green: #4a9e72;
+  --green-dim: #1a3d2a;
+  --red: #c0564b;
+  --red-dim: #3d1a1a;
+  --yellow: #d4a04a;
+  --yellow-dim: #3d2e10;
+  --text: #d4e4f4;
+  --muted: #4a6a8a;
+  --card: #0c1828;
+  --card2: #0a1622;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  padding: 0 0 80px;
+  background-image: radial-gradient(ellipse at top, #0d1e35 0%, #080d14 70%);
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  padding: 36px 16px 24px;
+  position: relative;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  color: var(--accent-bright);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+header p {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.divider { width: 60px; height: 1px; background: var(--accent-dim); margin: 12px auto; }
+
+/* ── LAYOUT ── */
+.container { max-width: 580px; margin: 0 auto; padding: 0 16px; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+}
+.tab {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.tab.active {
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--accent-bright);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ── FIELDS ── */
+.field { margin-bottom: 10px; }
+.field label {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.input-row {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-row:focus-within {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 2px rgba(74,144,212,0.08);
+}
+.input-row .prefix {
+  padding: 9px 10px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+.input-row input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  padding: 9px 10px;
+  width: 100%;
+}
+.input-row input::placeholder { color: var(--muted); opacity: 0.5; }
+
+/* ── EXPENSE ROWS ── */
+.gasto-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  margin-bottom: 8px;
+  align-items: center;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.gasto-item input[type="text"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+.gasto-item input[type="text"]:focus { border-color: var(--accent-dim); }
+.gasto-item .input-row { min-width: 130px; }
+
+/* semáforo indicator */
+.gasto-semaforo {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+/* ── DEBT CARD ── */
+.deuda-item {
+  background: #08131f;
+  border: 1px solid #1a3050;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  animation: slideIn 0.2s ease;
+}
+.deuda-item-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.deuda-item-top input[type="text"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.deuda-item-top input[type="text"]:focus { border-color: var(--accent-dim); }
+.deuda-amounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.deuda-col label {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.deuda-quincena-display {
+  background: #0d1e30;
+  border: 1px solid var(--accent-dim);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  color: var(--accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.half-badge {
+  font-size: 0.58rem;
+  background: var(--accent-dim);
+  color: #c8dff0;
+  border-radius: 3px;
+  padding: 1px 5px;
+  letter-spacing: 0.04em;
+}
+
+/* ── BUTTONS ── */
+.btn-del {
+  background: none;
+  border: 1px solid #3a1515;
+  border-radius: 5px;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 7px 9px;
+  transition: background 0.2s, transform 0.1s;
+  line-height: 1;
+}
+.btn-del:hover { background: var(--red-dim); }
+.btn-del:active { transform: scale(0.92); }
+
+.btn-add {
+  background: none;
+  border: 1px dashed var(--accent-dim);
+  border-radius: 5px;
+  color: var(--accent-dim);
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  width: 100%;
+  margin-top: 4px;
+  transition: all 0.2s;
+}
+.btn-add:hover { border-color: var(--accent); color: var(--accent); background: rgba(74,144,212,0.04); }
+
+.btn-calc {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #04080f;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 14px;
+  text-transform: uppercase;
+  width: 100%;
+  margin-bottom: 20px;
+  transition: opacity 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-calc:hover { opacity: 0.88; }
+.btn-calc:active { transform: scale(0.98); }
+.btn-calc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.4s;
+}
+.btn-calc:hover::after { transform: translateX(100%); }
+
+.btn-export {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-export:hover { border-color: var(--accent-dim); color: var(--accent-bright); }
+
+/* ── RESULTS ── */
+#results { display: none; }
+
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.81rem;
+  gap: 8px;
+}
+.result-row:last-child { border-bottom: none; }
+.result-row .label { color: var(--muted); flex-shrink: 0; }
+.result-row .value { font-size: 0.9rem; font-weight: 500; text-align: right; }
+.value.green { color: var(--green); }
+.value.red { color: var(--red); }
+.value.blue { color: var(--accent-bright); }
+.value.yellow { color: var(--yellow); }
+
+/* Balance box */
+.balance-box {
+  border-radius: 10px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.balance-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.balance-box.positivo { background: #081a10; border: 1px solid #1a4828; }
+.balance-box.negativo { background: #180808; border: 1px solid #481818; }
+.balance-box.justo    { background: #141208; border: 1px solid #3d2e10; }
+.balance-box .lbl {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.balance-box .amount {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1;
+  margin-bottom: 6px;
+  transition: all 0.4s;
+}
+.balance-box.positivo .amount { color: var(--green); }
+.balance-box.negativo .amount { color: var(--red); }
+.balance-box.justo    .amount { color: var(--yellow); }
+.balance-box .msg { font-size: 0.7rem; color: var(--muted); }
+
+/* Semaforo badge */
+.semaforo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.semaforo-badge.verde  { background: var(--green-dim); color: var(--green); border: 1px solid #2a5a3a; }
+.semaforo-badge.amarillo { background: var(--yellow-dim); color: var(--yellow); border: 1px solid #4d3a14; }
+.semaforo-badge.rojo   { background: var(--red-dim); color: var(--red); border: 1px solid #5a2020; }
+
+/* Progress bar */
+.progress-wrap {
+  background: var(--surface);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* Donut chart */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+.donut-svg { flex-shrink: 0; }
+.donut-legend { flex: 1; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  margin-bottom: 7px;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.legend-item .l-name { color: var(--muted); flex: 1; }
+.legend-item .l-val  { color: var(--text); font-weight: 500; }
+.legend-item .l-pct  { color: var(--muted); font-size: 0.68rem; min-width: 38px; text-align: right; }
+
+/* Debt detail */
+.deuda-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.deuda-detail-row:last-child { border-bottom: none; }
+.deuda-detail-row .dn { color: var(--text); flex: 1; }
+.deuda-detail-row .dh { color: var(--accent-bright); white-space: nowrap; }
+
+/* History */
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 4px;
+}
+.history-row:last-child { border-bottom: none; }
+.history-row:hover { background: rgba(74,144,212,0.04); }
+.history-row .h-date { color: var(--muted); font-size: 0.68rem; min-width: 80px; }
+.history-row .h-tab  { color: var(--accent-bright); font-size: 0.68rem; min-width: 70px; }
+.history-row .h-ing  { color: var(--green); flex: 1; }
+.history-row .h-bal  { font-weight: 500; }
+.history-row .h-bal.pos { color: var(--green); }
+.history-row .h-bal.neg { color: var(--red); }
+.history-del { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; }
+.history-del:hover { color: var(--red); }
+
+/* Info tip */
+.info-tip {
+  font-size: 0.7rem;
+  color: #4a80b0;
+  background: #081428;
+  border: 1px solid #1a3050;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Results toolbar */
+.results-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0d2240;
+  border: 1px solid var(--accent-dim);
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  padding: 10px 18px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 999;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Validation error */
+.input-row.error { border-color: var(--red); }
+.field-error { font-size: 0.65rem; color: var(--red); margin-top: 3px; display: none; }
+.field-error.show { display: block; }
+
+/* Projection comparison */
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.compare-cell {
+  background: #08131f;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+.compare-cell .cc-lbl { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.compare-cell .cc-val { font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+.compare-cell .cc-val.g { color: var(--green); }
+.compare-cell .cc-val.r { color: var(--red); }
+
+@media (max-width: 400px) {
+  .donut-wrap { flex-direction: column; }
+  .donut-svg { margin: 0 auto; }
+}
+
+/* Print */
+@media print {
+  body { background: white; color: #111; padding: 0; }
+  .btn-calc, .btn-add, .btn-del, .btn-export, .tabs, .card:not(#print-results), header { display: none; }
+  #results { display: block !important; }
+  .result-card, .balance-box { border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mis Finanzas</h1>
+  <div class="divider"></div>
+  <p>Calculadora Quincenal</p>
+</header>
+
+<div class="container">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="setQ(1,this)">1ª Quincena</button>
+    <button class="tab" onclick="setQ(2,this)">2ª Quincena</button>
+    <button class="tab" onclick="setQ('ambas',this)">Mensual</button>
+  </div>
+
+  <!-- INGRESOS -->
+  <div class="card">
+    <div class="card-title"><span>💰</span> Ingresos</div>
+    <div class="field">
+      <label>Salario / Sueldo</label>
+      <div class="input-row" id="row-salario">
+        <div class="prefix">$</div>
+        <input type="number" id="salario" placeholder="0.00" min="0" step="0.01"
+               oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Salario">
+      </div>
+    </div>
+    <div class="field">
+      <label>Ingresos Extra (freelance, ventas…)</label>
+      <div class="input-row">
+        <div class="prefix">$</div>
+        <input type="number" id="extra" placeholder="0.00" min="0" step="0.01"
+               oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Ingresos extra">
+      </div>
+    </div>
+    <div class="field">
+      <label>Otros Ingresos</label>
+      <div class="input-row">
+        <div class="prefix">$</div>
+        <input type="number" id="otros_ingresos" placeholder="0.00" min="0" step="0.01"
+               oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Otros ingresos">
+      </div>
+      <div class="field-error" id="err-ingresos">Ingresa al menos un ingreso para calcular</div>
+    </div>
+  </div>
+
+  <!-- GASTOS FIJOS -->
+  <div class="card">
+    <div class="card-title"><span>🏠</span> Gastos Fijos</div>
+    <div class="section-label">Recurrentes cada quincena</div>
+    <div id="gastos-fijos">
+      <div class="gasto-item" data-categoria="fijo">
+        <input type="text" value="Renta" aria-label="Nombre gasto fijo">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+      <div class="gasto-item" data-categoria="fijo">
+        <input type="text" value="Transporte" aria-label="Nombre gasto fijo">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+      <div class="gasto-item" data-categoria="fijo">
+        <input type="text" value="Servicios (luz, agua, internet)" aria-label="Nombre gasto fijo">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addGasto('gastos-fijos','fijo')">+ Agregar gasto fijo</button>
+  </div>
+
+  <!-- GASTOS VARIABLES -->
+  <div class="card">
+    <div class="card-title"><span>🛒</span> Gastos Variables</div>
+    <div class="section-label">Lo que varía cada quincena</div>
+    <div id="gastos-variables">
+      <div class="gasto-item" data-categoria="variable">
+        <input type="text" value="Comida / Despensa" aria-label="Nombre gasto variable">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+      <div class="gasto-item" data-categoria="variable">
+        <input type="text" value="Salidas / Entretenimiento" aria-label="Nombre gasto variable">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+      <div class="gasto-item" data-categoria="variable">
+        <input type="text" value="Ropa / Personal" aria-label="Nombre gasto variable">
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="updateSemaforo(this); autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+        <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addGasto('gastos-variables','variable')">+ Agregar gasto variable</button>
+  </div>
+
+  <!-- DEUDAS -->
+  <div class="card">
+    <div class="card-title"><span>💳</span> Deudas</div>
+    <div class="info-tip">
+      💡 Ingresa el <strong>total mensual</strong> de cada deuda — la app calcula automáticamente la <strong>mitad que apartas</strong> cada quincena.
+    </div>
+    <div id="gastos-deudas">
+      <div class="deuda-item">
+        <div class="deuda-item-top">
+          <input type="text" placeholder="Nombre de la deuda" value="Tarjeta de crédito" aria-label="Nombre deuda">
+          <button class="btn-del" onclick="delDeuda(this)" aria-label="Eliminar">✕</button>
+        </div>
+        <div class="deuda-amounts">
+          <div class="deuda-col">
+            <label>Total mensual</label>
+            <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="actualizarMitad(this); autoSave()" aria-label="Total mensual"></div>
+          </div>
+          <div class="deuda-col">
+            <label>Apartas esta quincena</label>
+            <div class="deuda-quincena-display">
+              <span class="half-value">$0.00</span>
+              <span class="half-badge">½</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="deuda-item">
+        <div class="deuda-item-top">
+          <input type="text" placeholder="Nombre de la deuda" value="Préstamo / Abono" aria-label="Nombre deuda">
+          <button class="btn-del" onclick="delDeuda(this)" aria-label="Eliminar">✕</button>
+        </div>
+        <div class="deuda-amounts">
+          <div class="deuda-col">
+            <label>Total mensual</label>
+            <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="actualizarMitad(this); autoSave()" aria-label="Total mensual"></div>
+          </div>
+          <div class="deuda-col">
+            <label>Apartas esta quincena</label>
+            <div class="deuda-quincena-display">
+              <span class="half-value">$0.00</span>
+              <span class="half-badge">½</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addDeuda()">+ Agregar deuda</button>
+  </div>
+
+  <!-- META -->
+  <div class="card">
+    <div class="card-title"><span>🎯</span> Meta de Ahorro</div>
+    <div class="field">
+      <label>¿Cuánto quieres ahorrar esta quincena?</label>
+      <div class="input-row">
+        <div class="prefix">$</div>
+        <input type="number" id="meta-ahorro" placeholder="0.00" min="0" step="0.01"
+               oninput="autoSave()" aria-label="Meta de ahorro">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-calc" onclick="calcular()">Calcular mis finanzas →</button>
+
+  <!-- ── RESULTS ── -->
+  <div id="results">
+
+    <div class="results-toolbar">
+      <button class="btn-export" onclick="exportarPDF()" aria-label="Exportar resumen">
+        <span>⬇</span> Exportar resumen
+      </button>
+    </div>
+
+    <!-- Balance principal -->
+    <div class="balance-box positivo" id="balance-box">
+      <div class="lbl">Balance Quincenal</div>
+      <div class="amount" id="balance-amount">$0.00</div>
+      <div class="msg" id="balance-msg"></div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="result-card">
+      <div class="section-label">Resumen</div>
+      <div class="result-row">
+        <span class="label">Total ingresos</span>
+        <span class="value green" id="r-ingresos">$0</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Gastos fijos</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="semaforo-badge" id="sem-fijos"></span>
+          <span class="value red" id="r-fijos">$0</span>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="label">Gastos variables</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="semaforo-badge" id="sem-variables"></span>
+          <span class="value red" id="r-variables">$0</span>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="label">Deudas (½ quincenal)</span>
+        <span class="value red" id="r-deudas">$0</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Total gastos + deudas</span>
+        <span class="value red" id="r-total-gastos">$0</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Meta de ahorro</span>
+        <span class="value blue" id="r-meta">$0</span>
+      </div>
+    </div>
+
+    <!-- Desglose deudas -->
+    <div class="result-card" id="deudas-detalle-card" style="display:none">
+      <div class="section-label">Desglose de deudas — lo que apartas</div>
+      <div id="deudas-detalle-list"></div>
+    </div>
+
+    <!-- Distribución (donut) -->
+    <div class="result-card">
+      <div class="section-label">Distribución de tus ingresos</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" id="donut-svg" width="110" height="110" viewBox="0 0 110 110" aria-label="Gráfica de distribución" role="img"></svg>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="result-row"><span class="label">% del ingreso en gastos</span><span class="value" id="r-pct">0%</span></div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+        </div>
+        <div class="breakdown-row"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+    </div>
+
+    <!-- Meta -->
+    <div class="result-card">
+      <div class="section-label">Estado de tu meta de ahorro</div>
+      <div class="result-row"><span class="label">Disponible para ahorrar</span><span class="value" id="r-disponible">$0</span></div>
+      <div class="result-row"><span class="label">Meta establecida</span><span class="value blue" id="r-meta2">$0</span></div>
+      <div class="result-row"><span class="label">Diferencia</span><span class="value" id="r-diff">$0</span></div>
+    </div>
+
+    <!-- Proyección mensual -->
+    <div class="result-card" id="proyeccion-card">
+      <div class="section-label">Proyección mensual (×2 quincenas)</div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="cc-lbl">Ingresos mes</div>
+          <div class="cc-val g" id="p-ingresos">$0</div>
+        </div>
+        <div class="compare-cell">
+          <div class="cc-lbl">Gastos mes</div>
+          <div class="cc-val r" id="p-gastos">$0</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="cc-lbl">Balance mensual</div>
+          <div class="cc-val" id="p-balance">$0</div>
+        </div>
+        <div class="compare-cell">
+          <div class="cc-lbl">Ahorro anual estimado</div>
+          <div class="cc-val" id="p-anual">$0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historial -->
+    <div class="result-card" id="history-card" style="display:none">
+      <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">
+        <span>Historial de quincenas</span>
+        <button class="btn-export" onclick="limpiarHistorial()" style="padding:4px 10px;font-size:0.65rem">Limpiar</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+  </div><!-- /results -->
+
+</div><!-- /container -->
+
+<div id="toast"></div>
+
+<script>
+/* ── STATE ── */
+let quincenaActual = 1;
+
+/* ── TABS ── */
+function setQ(q, btn) {
+  quincenaActual = q;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── FORMAT ── */
+function fmt(n) {
+  return '$' + Math.abs(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtSigned(n) {
+  return (n >= 0 ? '+' : '−') + fmt(n);
+}
+
+/* ── TOAST ── */
+function showToast(msg, ms = 2400) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), ms);
+}
+
+/* ── ENTER → next input ── */
+function nextField(e, el) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const all = [...document.querySelectorAll('input:not([type="hidden"])')];
+  const idx = all.indexOf(el);
+  if (idx >= 0 && idx < all.length - 1) all[idx + 1].focus();
+}
+
+/* ── SEMAFORO per-row ── */
+function updateSemaforo(input) {
+  // lightweight indicator: called on input change
+}
+
+/* ── DEUDA mitad ── */
+function actualizarMitad(input) {
+  const val = parseFloat(input.value) || 0;
+  input.closest('.deuda-item').querySelector('.half-value').textContent = fmt(val / 2);
+}
+
+/* ── ADD / DELETE ROWS ── */
+function addGasto(id, cat) {
+  const div = document.createElement('div');
+  div.className = 'gasto-item';
+  div.dataset.categoria = cat;
+  div.innerHTML = `<input type="text" placeholder="Nombre del gasto" aria-label="Nombre">
+    <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+    <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>`;
+  document.getElementById(id).appendChild(div);
+  div.querySelector('input[type="text"]').focus();
+  autoSave();
+}
+function delGasto(btn) {
+  btn.closest('.gasto-item').remove();
+  autoSave();
+}
+
+function addDeuda() {
+  const div = document.createElement('div');
+  div.className = 'deuda-item';
+  div.innerHTML = `
+    <div class="deuda-item-top">
+      <input type="text" placeholder="Nombre de la deuda" aria-label="Nombre deuda">
+      <button class="btn-del" onclick="delDeuda(this)" aria-label="Eliminar">✕</button>
+    </div>
+    <div class="deuda-amounts">
+      <div class="deuda-col">
+        <label>Total mensual</label>
+        <div class="input-row"><div class="prefix">$</div><input type="number" placeholder="0.00" min="0" step="0.01" oninput="actualizarMitad(this); autoSave()" aria-label="Total mensual"></div>
+      </div>
+      <div class="deuda-col">
+        <label>Apartas esta quincena</label>
+        <div class="deuda-quincena-display"><span class="half-value">$0.00</span><span class="half-badge">½</span></div>
+      </div>
+    </div>`;
+  document.getElementById('gastos-deudas').appendChild(div);
+  div.querySelector('input[type="text"]').focus();
+  autoSave();
+}
+function delDeuda(btn) { btn.closest('.deuda-item').remove(); autoSave(); }
+
+/* ── SUM helpers ── */
+function sumGastos(id) {
+  let t = 0;
+  document.querySelectorAll(`#${id} .gasto-item input[type="number"]`).forEach(i => t += parseFloat(i.value) || 0);
+  return t;
+}
+function getDeudas() {
+  return [...document.querySelectorAll('#gastos-deudas .deuda-item')].map(item => ({
+    nombre: item.querySelector('input[type="text"]').value || 'Deuda',
+    total:  parseFloat(item.querySelector('input[type="number"]').value) || 0,
+  })).map(d => ({ ...d, mitad: d.total / 2 }));
+}
+
+/* ── SEMAFORO badge ── */
+function setSemaforo(el, pct) {
+  if (pct <= 30) {
+    el.className = 'semaforo-badge verde';
+    el.textContent = '● Bajo';
+  } else if (pct <= 55) {
+    el.className = 'semaforo-badge amarillo';
+    el.textContent = '● Moderado';
+  } else {
+    el.className = 'semaforo-badge rojo';
+    el.textContent = '● Alto';
+  }
+}
+
+/* ── DONUT chart ── */
+function drawDonut(segments) {
+  // segments: [{label, value, color}]
+  const svg = document.getElementById('donut-svg');
+  const legend = document.getElementById('donut-legend');
+  svg.innerHTML = '';
+  legend.innerHTML = '';
+
+  const total = segments.reduce((s, seg) => s + seg.value, 0);
+  if (total === 0) return;
+
+  const cx = 55, cy = 55, r = 42, stroke = 18;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+
+  // background circle
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  bg.setAttribute('cx', cx); bg.setAttribute('cy', cy);
+  bg.setAttribute('r', r);
+  bg.setAttribute('fill', 'none');
+  bg.setAttribute('stroke', '#1a2840');
+  bg.setAttribute('stroke-width', stroke);
+  svg.appendChild(bg);
+
+  segments.forEach(seg => {
+    const pct = seg.value / total;
+    const dash = pct * circ;
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', cx); circle.setAttribute('cy', cy);
+    circle.setAttribute('r', r);
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', seg.color);
+    circle.setAttribute('stroke-width', stroke);
+    circle.setAttribute('stroke-dasharray', `${dash} ${circ - dash}`);
+    circle.setAttribute('stroke-dashoffset', circ * (1 - offset) - circ * 0.25);
+    circle.style.transition = 'stroke-dasharray 0.8s cubic-bezier(0.4,0,0.2,1)';
+    svg.appendChild(circle);
+    offset += pct;
+
+    // legend
+    const pctStr = (pct * 100).toFixed(1) + '%';
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<span class="legend-dot" style="background:${seg.color}"></span>
+      <span class="l-name">${seg.label}</span>
+      <span class="l-val">${fmt(seg.value)}</span>
+      <span class="l-pct">${pctStr}</span>`;
+    legend.appendChild(item);
+  });
+}
+
+/* ── CALCULATE ── */
+function calcular() {
+  // Validation
+  const salario = parseFloat(document.getElementById('salario').value) || 0;
+  const extra    = parseFloat(document.getElementById('extra').value) || 0;
+  const otros    = parseFloat(document.getElementById('otros_ingresos').value) || 0;
+  const ingresos = salario + extra + otros;
+  const errEl    = document.getElementById('err-ingresos');
+
+  if (ingresos === 0) {
+    errEl.classList.add('show');
+    document.getElementById('row-salario').classList.add('error');
+    document.getElementById('salario').focus();
+    return;
+  }
+  errEl.classList.remove('show');
+  document.getElementById('row-salario').classList.remove('error');
+
+  const meta      = parseFloat(document.getElementById('meta-ahorro').value) || 0;
+  const fijos     = sumGastos('gastos-fijos');
+  const variables = sumGastos('gastos-variables');
+  const deudas    = getDeudas();
+  const totalDeudas  = deudas.reduce((s, d) => s + d.mitad, 0);
+  const totalGastos  = fijos + variables + totalDeudas;
+  const balance      = ingresos - totalGastos;
+  const diffMeta     = balance - meta;
+  const pct          = ingresos > 0 ? Math.min((totalGastos / ingresos) * 100, 100) : 0;
+  const pctFijos     = ingresos > 0 ? (fijos / ingresos) * 100 : 0;
+  const pctVars      = ingresos > 0 ? (variables / ingresos) * 100 : 0;
+
+  /* Text results */
+  document.getElementById('r-ingresos').textContent      = fmt(ingresos);
+  document.getElementById('r-fijos').textContent         = fmt(fijos);
+  document.getElementById('r-variables').textContent     = fmt(variables);
+  document.getElementById('r-deudas').textContent        = fmt(totalDeudas);
+  document.getElementById('r-total-gastos').textContent  = fmt(totalGastos);
+  document.getElementById('r-meta').textContent          = fmt(meta);
+  document.getElementById('r-disponible').textContent    = fmt(balance);
+  document.getElementById('r-meta2').textContent         = fmt(meta);
+  document.getElementById('r-pct').textContent           = pct.toFixed(1) + '%';
+
+  /* Semaforos */
+  setSemaforo(document.getElementById('sem-fijos'), pctFijos);
+  setSemaforo(document.getElementById('sem-variables'), pctVars);
+
+  /* Deudas detail */
+  const detalleCard = document.getElementById('deudas-detalle-card');
+  const detalleList = document.getElementById('deudas-detalle-list');
+  const deudasConVal = deudas.filter(d => d.total > 0);
+  if (deudasConVal.length > 0) {
+    detalleCard.style.display = 'block';
+    detalleList.innerHTML = deudasConVal.map(d =>
+      `<div class="deuda-detail-row"><span class="dn">${d.nombre}</span><span class="dh">½ = ${fmt(d.mitad)}</span></div>`
+    ).join('');
+  } else {
+    detalleCard.style.display = 'none';
+  }
+
+  /* Balance box */
+  const box = document.getElementById('balance-box');
+  document.getElementById('balance-amount').textContent = fmt(balance);
+  if (balance > 0) {
+    box.className = 'balance-box positivo';
+    document.getElementById('balance-msg').textContent = balance >= meta && meta > 0
+      ? '✓ Puedes cumplir tu meta de ahorro'
+      : '← Tienes saldo a favor esta quincena';
+  } else if (balance < 0) {
+    box.className = 'balance-box negativo';
+    document.getElementById('balance-msg').textContent = '⚠ Tus gastos superan tus ingresos';
+  } else {
+    box.className = 'balance-box justo';
+    document.getElementById('balance-msg').textContent = '≈ Ingresos y gastos están equilibrados';
+  }
+
+  /* Progress bar */
+  const bar = document.getElementById('progress-bar');
+  bar.style.width = pct + '%';
+  bar.style.background = pct <= 60 ? '#4a9e72' : pct <= 85 ? '#4a90d4' : '#c0564b';
+
+  /* Meta diff */
+  const rDiff = document.getElementById('r-diff');
+  if (diffMeta >= 0) {
+    rDiff.className = 'value green';
+    rDiff.textContent = '+' + fmt(diffMeta) + ' disponible extra';
+  } else {
+    rDiff.className = 'value red';
+    rDiff.textContent = '−' + fmt(Math.abs(diffMeta)) + ' de déficit';
+  }
+
+  /* Donut */
+  const ahorro = Math.max(balance, 0);
+  const segments = [];
+  if (fijos > 0)      segments.push({ label: 'Gastos Fijos',    value: fijos,       color: '#4a90d4' });
+  if (variables > 0)  segments.push({ label: 'Gastos Variables', value: variables,   color: '#d4a04a' });
+  if (totalDeudas > 0) segments.push({ label: 'Deudas',          value: totalDeudas, color: '#c0564b' });
+  if (ahorro > 0)     segments.push({ label: 'Disponible',       value: ahorro,      color: '#4a9e72' });
+  drawDonut(segments);
+
+  /* Proyección mensual */
+  document.getElementById('p-ingresos').textContent = fmt(ingresos * 2);
+  document.getElementById('p-gastos').textContent   = fmt(totalGastos * 2);
+  const balMens = balance * 2;
+  const pBalEl = document.getElementById('p-balance');
+  pBalEl.textContent = fmt(balMens);
+  pBalEl.className = 'cc-val ' + (balMens >= 0 ? 'g' : 'r');
+  const anual = balance * 24;
+  const pAnualEl = document.getElementById('p-anual');
+  pAnualEl.textContent = fmt(anual);
+  pAnualEl.className = 'cc-val ' + (anual >= 0 ? 'g' : 'r');
+
+  /* Show results */
+  const results = document.getElementById('results');
+  results.style.display = 'block';
+  setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+
+  /* Save to history */
+  guardarHistorial({ ingresos, totalGastos, balance, quincena: quincenaActual });
+  renderHistorial();
+}
+
+/* ── HISTORY (localStorage) ── */
+function getHistorial() {
+  try { return JSON.parse(localStorage.getItem('finanzas_historial') || '[]'); }
+  catch { return []; }
+}
+function guardarHistorial(entry) {
+  const h = getHistorial();
+  h.unshift({
+    ...entry,
+    fecha: new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'2-digit' }),
+    ts: Date.now()
+  });
+  const recientes = h.slice(0, 10);
+  localStorage.setItem('finanzas_historial', JSON.stringify(recientes));
+}
+function limpiarHistorial() {
+  localStorage.removeItem('finanzas_historial');
+  renderHistorial();
+  showToast('Historial borrado');
+}
+function renderHistorial() {
+  const h = getHistorial();
+  const card = document.getElementById('history-card');
+  const list = document.getElementById('history-list');
+  if (h.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  const qLabel = q => q === 1 ? '1ª quincena' : q === 2 ? '2ª quincena' : 'Mensual';
+  list.innerHTML = h.map((e, i) => `
+    <div class="history-row">
+      <span class="h-date">${e.fecha}</span>
+      <span class="h-tab">${qLabel(e.quincena)}</span>
+      <span class="h-ing">${fmt(e.ingresos)}</span>
+      <span class="h-bal ${e.balance >= 0 ? 'pos' : 'neg'}">${e.balance >= 0 ? '+' : '−'}${fmt(e.balance)}</span>
+      <button class="history-del" onclick="borrarEntrada(${i})" aria-label="Borrar entrada">✕</button>
+    </div>`).join('');
+}
+function borrarEntrada(i) {
+  const h = getHistorial();
+  h.splice(i, 1);
+  localStorage.setItem('finanzas_historial', JSON.stringify(h));
+  renderHistorial();
+}
+
+/* ── AUTO-SAVE (localStorage) ── */
+let autoSaveTimer = null;
+function autoSave() {
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(persistirFormulario, 600);
+}
+function persistirFormulario() {
+  const data = {
+    salario: document.getElementById('salario').value,
+    extra:   document.getElementById('extra').value,
+    otros:   document.getElementById('otros_ingresos').value,
+    meta:    document.getElementById('meta-ahorro').value,
+    fijos:   [...document.querySelectorAll('#gastos-fijos .gasto-item')].map(el => ({
+      nombre: el.querySelector('input[type="text"]').value,
+      monto:  el.querySelector('input[type="number"]').value,
+    })),
+    variables: [...document.querySelectorAll('#gastos-variables .gasto-item')].map(el => ({
+      nombre: el.querySelector('input[type="text"]').value,
+      monto:  el.querySelector('input[type="number"]').value,
+    })),
+    deudas: [...document.querySelectorAll('#gastos-deudas .deuda-item')].map(el => ({
+      nombre: el.querySelector('input[type="text"]').value,
+      total:  el.querySelector('input[type="number"]').value,
+    })),
+  };
+  localStorage.setItem('finanzas_form', JSON.stringify(data));
+}
+
+function cargarFormulario() {
+  try {
+    const raw = localStorage.getItem('finanzas_form');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.salario) document.getElementById('salario').value = data.salario;
+    if (data.extra)   document.getElementById('extra').value   = data.extra;
+    if (data.otros)   document.getElementById('otros_ingresos').value = data.otros;
+    if (data.meta)    document.getElementById('meta-ahorro').value    = data.meta;
+
+    // gastos fijos
+    if (data.fijos && data.fijos.length) {
+      const cont = document.getElementById('gastos-fijos');
+      cont.innerHTML = '';
+      data.fijos.forEach(g => {
+        const div = document.createElement('div');
+        div.className = 'gasto-item';
+        div.dataset.categoria = 'fijo';
+        div.innerHTML = `<input type="text" value="${g.nombre}" aria-label="Nombre">
+          <div class="input-row"><div class="prefix">$</div><input type="number" value="${g.monto}" placeholder="0.00" min="0" step="0.01" oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+          <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>`;
+        cont.appendChild(div);
+      });
+    }
+
+    // gastos variables
+    if (data.variables && data.variables.length) {
+      const cont = document.getElementById('gastos-variables');
+      cont.innerHTML = '';
+      data.variables.forEach(g => {
+        const div = document.createElement('div');
+        div.className = 'gasto-item';
+        div.dataset.categoria = 'variable';
+        div.innerHTML = `<input type="text" value="${g.nombre}" aria-label="Nombre">
+          <div class="input-row"><div class="prefix">$</div><input type="number" value="${g.monto}" placeholder="0.00" min="0" step="0.01" oninput="autoSave()" onkeydown="nextField(event,this)" aria-label="Monto"></div>
+          <button class="btn-del" onclick="delGasto(this)" aria-label="Eliminar">✕</button>`;
+        cont.appendChild(div);
+      });
+    }
+
+    // deudas
+    if (data.deudas && data.deudas.length) {
+      const cont = document.getElementById('gastos-deudas');
+      cont.innerHTML = '';
+      data.deudas.forEach(d => {
+        const mitad = d.total ? fmt(parseFloat(d.total) / 2) : '$0.00';
+        const div = document.createElement('div');
+        div.className = 'deuda-item';
+        div.innerHTML = `
+          <div class="deuda-item-top">
+            <input type="text" value="${d.nombre}" placeholder="Nombre de la deuda" aria-label="Nombre deuda">
+            <button class="btn-del" onclick="delDeuda(this)" aria-label="Eliminar">✕</button>
+          </div>
+          <div class="deuda-amounts">
+            <div class="deuda-col">
+              <label>Total mensual</label>
+              <div class="input-row"><div class="prefix">$</div><input type="number" value="${d.total}" placeholder="0.00" min="0" step="0.01" oninput="actualizarMitad(this); autoSave()" aria-label="Total mensual"></div>
+            </div>
+            <div class="deuda-col">
+              <label>Apartas esta quincena</label>
+              <div class="deuda-quincena-display"><span class="half-value">${mitad}</span><span class="half-badge">½</span></div>
+            </div>
+          </div>`;
+        cont.appendChild(div);
+      });
+    }
+  } catch(e) { /* silent fail */ }
+}
+
+/* ── EXPORT PDF (print dialog) ── */
+function exportarPDF() {
+  showToast('Abriendo opciones de impresión / guardado PDF…');
+  setTimeout(() => window.print(), 600);
+}
+
+/* ── INIT ── */
+cargarFormulario();
+renderHistorial();
+</script>
+</body>
+</html>
